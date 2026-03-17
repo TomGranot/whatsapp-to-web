@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+parsed/
+site/src/content/lessons/
+site/src/data/course.ts
+.DS_Store

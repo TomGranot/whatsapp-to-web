@@ -1,0 +1,643 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { modules, totalLessons, totalModules } from '../data/course';
+---
+
+<Layout title="New Dad Survival Guide — Free Course">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="/" class="logo">
+        <span class="logo-icon">👶</span>
+        <span class="logo-text">New Dad Guide</span>
+      </a>
+      <nav class="desktop-nav">
+        <a href="#syllabus">Course Content</a>
+        <a href="#origin">Our Story</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">100% free. No catch.</div>
+      <h1>The course we wish<br/>someone had given us<br/><span class="accent">before we became dads</span></h1>
+      <p class="hero-subtitle">
+        Six new dads. 567 messages. Ten weeks of midnight questions,
+        product recs, and hard-won advice — distilled into the
+        no-BS survival guide we needed on day one.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">{totalModules}</span>
+          <span class="stat-label">Modules</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">{totalLessons}</span>
+          <span class="stat-label">Lessons</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">567</span>
+          <span class="stat-label">Messages parsed</span>
+        </div>
+      </div>
+      <div class="hero-buttons">
+        <a href={`/course/${modules[0].slug}/${modules[0].lessons[0].slug}`} class="btn btn-primary btn-large">Start the Course &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Origin -->
+  <section class="origin" id="origin">
+    <div class="container">
+      <div class="origin-content">
+        <div class="origin-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </div>
+        <h2>Born from a WhatsApp group chat</h2>
+        <p>
+          In January 2026, Alex created a group for new dads — and within hours,
+          Jake, Casey, Riley, Marcus, and Morgan were sharing everything from
+          safe sleep rules to 3 AM formula hacks. Over ten weeks and 567 messages,
+          the group became a lifeline.
+        </p>
+        <p>
+          This course is that group chat — organized, cleaned up, and turned into
+          lessons anyone can use. Free, practical, and based entirely on real
+          experience from real parents.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What You'll Learn -->
+  <section class="what-youll-learn">
+    <div class="container">
+      <h2>What you'll learn</h2>
+      <div class="learn-grid">
+        <div class="learn-item">
+          <span class="learn-icon">😴</span>
+          <h3>Safe Sleep & Sleep Training</h3>
+          <p>SIDS prevention, sleep sacks, wake windows, Ferber vs. CIO, and surviving every regression</p>
+        </div>
+        <div class="learn-item">
+          <span class="learn-icon">🍼</span>
+          <h3>Feeding & First Foods</h3>
+          <p>Paced bottle feeding, formula prep, BLW, allergen introduction, and what to avoid before age 1</p>
+        </div>
+        <div class="learn-item">
+          <span class="learn-icon">🩺</span>
+          <h3>Health & Safety</h3>
+          <p>Vaccines, baby-proofing, teething, infant CPR, and the fever number that means "go to the ER"</p>
+        </div>
+        <div class="learn-item">
+          <span class="learn-icon">💪</span>
+          <h3>Thriving as a Dad</h3>
+          <p>The mental load, relationship maintenance, childcare, finances, and wisdom from the trenches</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Syllabus -->
+  <section class="syllabus" id="syllabus">
+    <div class="container">
+      <h2>Full Course Content</h2>
+      <p class="section-subtitle">Click each module to see the lessons</p>
+
+      <div class="modules">
+        {modules.map((module, i) => (
+          <details class="module" open={i === 0}>
+            <summary class="module-header">
+              <div class="module-number">{module.number}</div>
+              <div class="module-info">
+                <h3>{module.title}</h3>
+                <p class="module-subtitle">{module.subtitle}</p>
+              </div>
+              <div class="module-meta">
+                <span class="lesson-count">{module.lessons.length} lessons</span>
+                <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </div>
+            </summary>
+            <div class="module-lessons">
+              {module.lessons.map((lesson) => (
+                <a href={`/course/${module.slug}/${lesson.slug}`} class="lesson">
+                  <div class="lesson-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                      <polyline points="14 2 14 8 20 8"/>
+                      <line x1="16" y1="13" x2="8" y2="13"/>
+                      <line x1="16" y1="17" x2="8" y2="17"/>
+                    </svg>
+                  </div>
+                  <div class="lesson-content">
+                    <h4>{lesson.title}</h4>
+                    <p>{lesson.description}</p>
+                  </div>
+                  <div class="lesson-duration">
+                    <span>{lesson.duration}</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="logo-text">New Dad Guide</span>
+          <p>A free course for new parents, by new parents.</p>
+          <p>Born from a WhatsApp group chat.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#syllabus">Course Content</a>
+          <a href="#origin">Our Story</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>New Dad Survival Guide &copy; {new Date().getFullYear()}</p>
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ── Header ─────────────────────────────────── */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px dashed var(--color-border);
+    padding: 1rem 0;
+  }
+
+  .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    font-size: 1.6rem;
+  }
+
+  .logo-text {
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--color-heading);
+  }
+
+  .logo:hover .logo-text {
+    color: var(--color-accent);
+  }
+
+  .desktop-nav {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .desktop-nav a {
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  /* ── Hero ────────────────────────────────────── */
+  .hero {
+    padding: 5rem 0 4rem;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--color-cream);
+    border: 1px solid var(--color-border);
+    padding: 0.4rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    margin-bottom: 2rem;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .accent {
+    color: var(--color-accent);
+  }
+
+  .hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--color-text-light);
+    max-width: 580px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-heading);
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--color-border);
+  }
+
+  .hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* ── Buttons ─────────────────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--color-accent);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-accent-hover);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 94, 108, 0.3);
+  }
+
+  .btn-large {
+    padding: 1rem 2rem;
+    font-size: 1.15rem;
+  }
+
+  /* ── Origin ──────────────────────────────────── */
+  .origin {
+    padding: 4rem 0;
+    border-top: 1px dashed var(--color-border);
+    border-bottom: 1px dashed var(--color-border);
+  }
+
+  .origin-content {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .origin-icon {
+    color: var(--color-accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .origin h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .origin p {
+    color: var(--color-text-light);
+    margin-bottom: 0.75rem;
+    font-size: 1.05rem;
+  }
+
+  /* ── What You'll Learn ───────────────────────── */
+  .what-youll-learn {
+    padding: 5rem 0;
+  }
+
+  .what-youll-learn h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .learn-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .learn-item {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .learn-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  .learn-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .learn-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .learn-item p {
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+  }
+
+  /* ── Syllabus ────────────────────────────────── */
+  .syllabus {
+    padding: 5rem 0;
+    background: var(--color-cream);
+  }
+
+  .syllabus h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-subtitle {
+    text-align: center;
+    color: var(--color-text-light);
+    margin-bottom: 3rem;
+  }
+
+  .modules {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .module {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .module[open] {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  .module-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  .module-header::-webkit-details-marker { display: none; }
+  .module-header::marker { display: none; content: ''; }
+
+  .module-number {
+    width: 44px;
+    height: 44px;
+    background: var(--color-cream);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .module[open] .module-number {
+    background: var(--color-accent);
+    color: white;
+  }
+
+  .module-info { flex: 1; }
+
+  .module-info h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .module-subtitle {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+  }
+
+  .module-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .lesson-count {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    white-space: nowrap;
+  }
+
+  .chevron {
+    transition: transform 0.2s;
+    color: var(--color-text-light);
+  }
+
+  .module[open] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .module-lessons {
+    border-top: 1px solid var(--color-border);
+    padding: 0.5rem 0;
+  }
+
+  .lesson {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: background-color 0.15s;
+  }
+
+  .lesson:hover {
+    background-color: rgba(0,0,0,0.02);
+    color: var(--color-text);
+  }
+
+  .lesson:last-child { border-bottom: none; }
+
+  .lesson-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--color-cream);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--color-text-light);
+  }
+
+  .lesson-content { flex: 1; }
+
+  .lesson-content h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .lesson-content p {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    line-height: 1.5;
+  }
+
+  .lesson-duration {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ── Footer ──────────────────────────────────── */
+  .site-footer {
+    padding: 3rem 0 2rem;
+    border-top: 1px dashed var(--color-border);
+  }
+
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+  }
+
+  .footer-brand p {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .footer-links a {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+  }
+
+  .footer-bottom {
+    border-top: 1px dashed var(--color-border);
+    padding-top: 1.5rem;
+    text-align: center;
+  }
+
+  .footer-bottom p {
+    color: var(--color-text-light);
+    font-size: 0.85rem;
+  }
+
+  /* ── Responsive ──────────────────────────────── */
+  @media (max-width: 768px) {
+    .hero { padding: 3rem 0; }
+    .hero h1 { font-size: 2rem; }
+    .hero-stats { gap: 1rem; }
+    .stat-number { font-size: 1.5rem; }
+
+    .footer-content {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .module-header { padding: 1rem; }
+    .module-meta .lesson-count { display: none; }
+    .lesson { padding: 0.75rem 1rem; }
+    .lesson-duration { display: none; }
+
+    .desktop-nav { display: none; }
+
+    .hero-buttons {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .hero-buttons .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
